@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 class MatrixError(Exception):
-    """Исключение для ошибок при работе с матрицами."""
+    """Исключение для ошибок при работе с матрицами"""
     pass
 
 class Matrix:
-    """Базовый класс для представления прямоугольной матрицы и операций над ней."""   
+    """Базовый класс для представления прямоугольной матрицы и операций над ней"""   
 
     def __init__(self, data: list[list[float]]) -> None:
         if not data or not data[0]:
@@ -17,12 +17,12 @@ class Matrix:
 
     @property
     def rows(self) -> int:
-        """Возвращает количество строк матрицы."""
+        """Возвращает количество строк матрицы"""
         return len(self._data)
     
     @property
     def columns(self) -> int:
-        """Возвращает количество столбцов матрицы."""
+        """Возвращает количество столбцов матрицы"""
         return len(self._data[0])
 
     def get(self, row: int, column: int) -> float:
@@ -46,7 +46,7 @@ class Matrix:
 
     @classmethod
     def identity(cls, n: int) -> SquareMatrix:
-        """Создаёт единичную квадратную матрицу размера n x n."""
+        """Создаёт единичную квадратную матрицу размера n x n"""
         if n <= 0:
             raise MatrixError('Размеры должны быть положительными')
         data =[[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
@@ -88,7 +88,7 @@ class Matrix:
         return self._wrap(res, other)
 
     def transpose(self) -> Matrix:
-        """Возвращает транспонированную матрицу."""
+        """Возвращает транспонированную матрицу"""
         res = [[self._data[i][j] for i in range(self.rows)] for j in range(self.columns)]
         return self._wrap(res, self)
 
@@ -96,7 +96,7 @@ class Matrix:
         return "\n".join("".join(f"{x:8.2f}" for x in row) for row in self._data)
     
 class SquareMatrix(Matrix):
-    """Класс квадратной матрицы, поддерживающий вычисление определителя."""
+    """Класс квадратной матрицы, поддерживающий вычисление определителя"""
 
     def __init__(self, data: list[list[float]]) -> None:
         super().__init__(data)
@@ -104,7 +104,7 @@ class SquareMatrix(Matrix):
             raise MatrixError("Матрица должна быть квадратной.")
         
     def det(self) -> float:
-        """Вычисляет определитель квадратной матрицы методом разложения по первой строке."""
+        """Вычисляет определитель квадратной матрицы методом разложения по первой строке"""
         n = self.rows
         a = self._data
         if n == 1:
@@ -120,10 +120,10 @@ class SquareMatrix(Matrix):
         return total
 
 class MatrixCalculator:
-    """Консольный интерфейс для взаимодействия с пользователем и расчёта матриц."""
+    """Консольный интерфейс для взаимодействия с пользователем и расчёта матриц"""
     
     def read_matrix(self, title: str = "матрицы") -> Matrix:
-        """Считывает размеры и элементы матрицы с клавиатуры."""
+        """Считывает размеры и элементы матрицы с клавиатуры"""
         print(f"\nВвод {title}:")
         rows = int(input("Количество строк: "))
         columns = int(input("Количество столбцов: "))
@@ -138,7 +138,7 @@ class MatrixCalculator:
         return SquareMatrix(data) if rows == columns else Matrix(data)
 
     def run(self) -> None:
-        """Запускает главный цикл консольного меню калькулятора."""
+        """Запускает главный цикл консольного меню калькулятора"""
         menu = """
 ==== КАЛЬКУЛЯТОР МАТРИЦ ====
 1. Сложение матриц
